@@ -1,0 +1,47 @@
+{
+  "train_images": {
+    "shape": [
+      4708,
+      28,
+      28
+    ],
+    "dtype": "uint8"
+  },
+  "train_labels": {
+    "shape": [
+      4708,
+      1
+    ],
+    "dtype": "uint8"
+  },
+  "val_images": {
+    "shape": [
+      524,
+      28,
+      28
+    ],
+    "dtype": "uint8"
+  },
+  "val_labels": {
+    "shape": [
+      524,
+      1
+    ],
+    "dtype": "uint8"
+  },
+  "test_images": {
+    "shape": [
+      624,
+      28,
+      28
+    ],
+    "dtype": "uint8"
+  },
+  "test_labels": {
+    "shape": [
+      624,
+      1
+    ],
+    "dtype": "uint8"
+  }
+}
