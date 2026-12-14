@@ -1,0 +1,21 @@
+{
+  "data_path": "data/pneumoniamnist_64.npz",
+  "output_dir": "results_64_gamma0",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "epochs": 15,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 5,
+  "image_size": 64,
+  "num_workers": 0,
+  "focal_gamma": 2.0,
+  "bsce_norm": 2.0,
+  "bsce_gamma": 0,
+  "calibration_fraction": 0.5,
+  "ece_bins": 15
+}

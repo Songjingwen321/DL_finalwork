@@ -18,6 +18,9 @@ def main():
     all_rows=[]
     for seed in seeds:
         train_loader,val_loader,cal_loader,test_loader,meta=load_npz(ROOT/cfg['data_path'],cfg['calibration_fraction'],seed,cfg['batch_size'],cfg['num_workers'])
+        shape = tuple(meta['train_images']['shape'][1:3])
+        if shape != (cfg['image_size'], cfg['image_size']):
+            raise ValueError(f"Expected {cfg['image_size']} px data, found {shape}")
         if seed==seeds[0]: (out/'data_inspection.json').write_text(json.dumps(meta,indent=2))
         for method in args.methods:
             ckpt=out/'checkpoints'/f'{method}_seed{seed}.pt'

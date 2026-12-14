@@ -1,3 +1,5 @@
-# Results directory
+# 28×28 主实验
 
-This directory is intentionally empty in the distributed starter project. Run the documented commands to create logs, checkpoints, metrics, and figures. No performance results are prefilled or fabricated.
+raw 包含三种方法、三个种子的 18 份校准前后预测与指标。checkpoints 保存九个最佳验证 CE 模型。summary_mean_std.csv 使用跨种子的样本标准差。
+
+analysis 是从已保存预测生成的配对图和错误样本清单。复核方法见项目根目录的《实操与结果解读.md》。

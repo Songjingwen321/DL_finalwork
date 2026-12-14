@@ -2,6 +2,8 @@
 
 
 
+> 现有 28×28 结果已完成，可直接核查。
+>
 > 本项目使用MedMNIST下的数据文件pneumoniamnist.npz。
 >
 > ![image-20261202194455001](/Users/sjw/Library/Application Support/typora-user-images/image-20261202194455001.png)
@@ -51,11 +53,11 @@ python scripts/check_data.py --data data/pneumoniamnist.npz
 
    这个脚本用于检查数据文件是否可读取、训练集/验证集/测试集的图像形状、标签分布等。根据之前检查过的数据集，原始数据应包含：
 
-| 数据集 | 图像数量 | 图像尺寸 |
-| ------ | -------- | -------- |
-| 训练集 | 4708     | 28×28    |
-| 验证集 | 524      | 28×28    |
-| 测试集 | 624      | 28×28    |
+| 数据集 | 图像数量 | 图像尺寸  |
+| --- | ---- | ----- |
+| 训练集 | 4708 | 28×28 |
+| 验证集 | 524  | 28×28 |
+| 测试集 | 624  | 28×28 |
 
 <img src="/Users/sjw/Library/Application Support/typora-user-images/image-20261105142841973.png" alt="image-20261105142841973" style="zoom: 33%;" />
 
@@ -86,7 +88,7 @@ python -m unittest discover -s tests -v
 ## 5. 第三步：先用少量 epoch 做烟雾测试
 
 ```bash
-python scripts/train_experiments.py --methods ce --seeds 1 --epochs 2
+python scripts/train_experiments.py --config configs/smoke.json --methods ce --seeds 1 --epochs 2
 ```
 
    这次运行只训练 CE（交叉熵）方法，随机种子1和 2 个 epoch，用来确认完整训练流程是否能运行，包括：数据加载和批次训练；Apple MPS 设备选择；验证集评估；温度缩放校准；测试集指标计算；实验文件保存。
@@ -99,15 +101,13 @@ python scripts/train_experiments.py --methods ce --seeds 1 --epochs 2
 
    流程测试最重要的意义是：我们已经确认整个训练流程可以运行，且能够生成后续实验需要的文件。
 
-结果保存在./results_smoke_test文件夹中
+原冒烟记录在 results_smoke_test，本次复跑输出在 results_smoke_replay。
 
-<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps3.jpg" alt="img" style="zoom:33%;" /> 
+<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps3.jpg" alt="img" style="zoom:33%;" />
 
-<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps4.jpg" alt="img" style="zoom:33%;" /> 
+<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps4.jpg" alt="img" style="zoom:33%;" />
 
-<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps5.jpg" alt="img" style="zoom:33%;" /> 
-
-
+<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps5.jpg" alt="img" style="zoom:33%;" />
 
 ## 6. 第四步：课程主实验
 
@@ -121,17 +121,17 @@ python scripts/train_experiments.py --methods ce focal bsce_gra
 
 这次会依次运行：
 
-| ***\*方法\**** | ***\*含义\****             | ***\*实验目的\****       |
-| -------------- | -------------------------- | ------------------------ |
-| CE             | 交叉熵损失                 | 作为基线模型             |
-| Focal          | Focal Loss                 | 比较对困难样本的关注方式 |
-| BSCE-GRA       | 项目中的 BSCE-GRA 风格损失 | 比较另一种损失加权策略   |
+| ***\*方法\**** | ***\*含义\****       | ***\*实验目的\**** |
+| ------------ | ------------------ | -------------- |
+| CE           | 交叉熵损失              | 作为基线模型         |
+| Focal        | Focal Loss         | 比较对困难样本的关注方式   |
+| BSCE-GRA     | 项目中的 BSCE-GRA 风格损失 | 比较另一种损失加权策略    |
 
 all_metrics.csv：记录各方法、各随机种子以及校准前后的具体指标。
 
 summary_mean_std.csv：汇总不同随机种子的均值和标准差，便于比较不同方法的平均表现和稳定性。
 
-<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps6.jpg" alt="img" style="zoom: 33%;" /> 
+<img src="file:////Users/sjw/Library/Containers/com.kingsoft.wpsoffice.mac/Data/tmp/wps-sjw/ksohtml//wps6.jpg" alt="img" style="zoom: 33%;" />
 
 也可显式指定种子和训练轮数：
 
@@ -150,15 +150,15 @@ python scripts/train_experiments.py --methods ce focal bsce_gra --seeds 1 2 3 --
 
 ### CE
 
-标准交叉熵基线：`CrossEntropy(logits, y)`。
+  标准交叉熵基线：`CrossEntropy(logits, y)`。
 
 ### Focal Loss
 
-`FL = -(1-p_t)^gamma log(p_t)`，默认 `gamma=2`，用来降低易分类样本对损失的相对贡献。
+`  FL = -(1-p_t)^gamma log(p_t)`，默认 `gamma=2`，用来降低易分类样本对损失的相对贡献。
 
 ### BSCE-GRA 风格方法
 
-官方仓库 `Losses/brier_score.py` 的 `BSCELossGra` 对真实类别概率与预测概率的差异范数进行幂变换，并将其作为交叉熵梯度权重，权重在 `torch.no_grad()` 中计算。此项目实现了可在 macOS/MPS 运行的课程版：
+  官方仓库 `Losses/brier_score.py` 的 `BSCELossGra` 对真实类别概率与预测概率的差异范数进行幂变换，并将其作为交叉熵梯度权重，权重在 `torch.no_grad()` 中计算。此项目实现了可在 macOS/MPS 运行的课程版：
 
 `w_i = ||one_hot(y_i) - softmax(z_i)||_p^gamma`
 
@@ -204,4 +204,3 @@ python scripts/train_experiments.py --methods ce focal bsce_gra --seeds 1 2 3 --
 - 数据基准：Yang et al., *MedMNIST v2: A large-scale lightweight benchmark for 2D and 3D biomedical image classification*, Scientific Data, 2023（课程所附 PDF）。
 
 本项目针对课程给定 PneumoniaMNIST 数据与 Mac 设备进行适配，不代表完整复现论文所有数据集、骨干网络、训练轮数或论文报告数值。
-

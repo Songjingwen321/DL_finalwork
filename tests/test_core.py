@@ -19,6 +19,19 @@ class CoreTests(unittest.TestCase):
             logits=torch.randn(8,2,requires_grad=True); y=torch.randint(0,2,(8,)); loss=loss_fn(logits,y); loss.backward()
             self.assertTrue(torch.isfinite(loss)); self.assertIsNotNone(logits.grad); self.assertTrue(torch.isfinite(logits.grad).all())
     #检查评价指标的计算是否符合预期，例如输入预测和标签后，准确率等指标是否计算正确。
+    def test_bsce_stop_gradient(self):
+        logits = torch.tensor([[1.0, -0.2], [-0.4, 0.7]], requires_grad=True)
+        labels = torch.tensor([1, 1])
+        probs = logits.softmax(dim=1)
+        residual = probs - torch.nn.functional.one_hot(labels, 2)
+        weights = residual.norm(dim=1)
+        expected = weights.detach()[:, None] * residual.detach() / len(labels)
+        gradient, = torch.autograd.grad(BSCEGRALoss()(logits, labels), logits)
+        torch.testing.assert_close(gradient, expected)
+        ce = torch.nn.functional.cross_entropy(logits, labels, reduction='none')
+        attached, = torch.autograd.grad((weights * ce).mean(), logits)
+        self.assertFalse(torch.allclose(gradient, attached))
+
     def test_metrics(self):
         probs=np.array([[.9,.1],[.2,.8],[.6,.4],[.3,.7]])
         y=np.array([0,1,1,1]); ece,bins=ece_score(probs,y,5); self.assertGreaterEqual(ece,0); self.assertEqual(sum(b['count'] for b in bins),4)

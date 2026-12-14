@@ -1,0 +1,21 @@
+{
+  "data_path": "data/pneumoniamnist.npz",
+  "output_dir": "results_smoke_replay",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "epochs": 15,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 5,
+  "image_size": 28,
+  "num_workers": 0,
+  "focal_gamma": 2.0,
+  "bsce_norm": 2.0,
+  "bsce_gamma": 1.0,
+  "calibration_fraction": 0.5,
+  "ece_bins": 15
+}
