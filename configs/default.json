@@ -1,6 +1,6 @@
 {
-  "data_path": "data/pneumoniamnist.npz",
-  "output_dir": "results",
+  "data_path": "data/raw/pneumoniamnist.npz",
+  "output_dir": "results/main_28",
   "seeds": [1, 2, 3],
   "epochs": 15,
   "batch_size": 64,

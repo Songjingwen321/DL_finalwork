@@ -82,7 +82,7 @@ def analyze(results, data):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=ROOT / "results")
-    parser.add_argument("--data", type=Path, default=ROOT / "data/pneumoniamnist.npz")
+    parser.add_argument("--results", type=Path, default=ROOT / "results/main_28")
+    parser.add_argument("--data", type=Path, default=ROOT / "data/raw/pneumoniamnist.npz")
     args = parser.parse_args()
     analyze(args.results, args.data)

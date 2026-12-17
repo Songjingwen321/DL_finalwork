@@ -16,7 +16,8 @@ class NPZImageDataset(Dataset):
 
 def load_npz(path, calibration_fraction=0.5, seed=1, batch_size=64, num_workers=0):
     path = Path(path)
-    if not path.exists(): raise FileNotFoundError(f"数据文件不存在: {path}. 请确认 data/pneumoniamnist.npz 路径。")
+    if not path.exists():
+        raise FileNotFoundError(f"找不到数据文件 {path}。请参照 README 下载数据或检查配置中的 data_path。")
     data = np.load(path)
     required = ['train_images','train_labels','val_images','val_labels','test_images','test_labels']
     missing = [k for k in required if k not in data]

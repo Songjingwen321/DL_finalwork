@@ -1,6 +1,6 @@
 {
-  "data_path": "data/pneumoniamnist.npz",
-  "output_dir": "results_smoke_replay",
+  "data_path": "data/raw/pneumoniamnist.npz",
+  "output_dir": "results/smoke_replay",
   "seeds": [
     1,
     2,

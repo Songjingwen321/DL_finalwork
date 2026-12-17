@@ -1,13 +1,33 @@
-import argparse, json
+"""Inspect a PneumoniaMNIST NPZ file and print label counts."""
+
+import argparse
 from pathlib import Path
+
 import numpy as np
-p=argparse.ArgumentParser(); p.add_argument('--data',default='data/pneumoniamnist.npz'); args=p.parse_args()
-path=Path(args.data)
-if not path.exists(): raise SystemExit(f'找不到数据: {path}')
-d=np.load(path)
-print('NPZ keys:',d.files)
-for k in d.files:
- a=d[k]; print(f'{k:15s} shape={a.shape}, dtype={a.dtype}, min={a.min()}, max={a.max()}')
- if 'labels' in k:
-  vals,counts=np.unique(a,return_counts=True); print('  label counts:',dict(zip(vals.tolist(),counts.tolist())))
-print('\n检查结束。这里只检查数据结构，没有训练模型，也没有产生模型性能结果。')
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=ROOT / "data/raw/pneumoniamnist.npz")
+    args = parser.parse_args()
+
+    if not args.data.is_file():
+        parser.exit(1, f"找不到数据文件 {args.data}。请参照 README 下载数据。\n")
+
+    with np.load(args.data) as data:
+        print("NPZ keys:", data.files)
+        for key in data.files:
+            array = data[key]
+            print(
+                f"{key:15s} shape={array.shape}, dtype={array.dtype}, "
+                f"min={array.min()}, max={array.max()}"
+            )
+            if "labels" in key:
+                labels, counts = np.unique(array, return_counts=True)
+                print("  label counts:", dict(zip(labels.tolist(), counts.tolist())))
+
+
+if __name__ == "__main__":
+    main()

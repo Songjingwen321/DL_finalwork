@@ -1,6 +1,6 @@
 {
-  "data_path": "data/pneumoniamnist_64.npz",
-  "output_dir": "results_64",
+  "data_path": "data/raw/pneumoniamnist_64.npz",
+  "output_dir": "results/main_64",
   "seeds": [
     1,
     2,
